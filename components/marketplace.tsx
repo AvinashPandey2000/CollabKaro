@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import {
   campaigns,
-  creatorFor,
   creators,
   posters,
   niches,
@@ -37,6 +36,12 @@ import {
   platforms,
 } from "@/lib/api";
 import { useStore } from "@/lib/store";
+import {
+  campaignFit,
+  meetsRequirements,
+  suggestedQuote,
+  useMyCreator,
+} from "@/lib/profile";
 import {
   formatINR,
   formatCount,
@@ -73,7 +78,7 @@ export function Campaigns({ savedOnly = false }: { savedOnly?: boolean }) {
   const params = useSearchParams();
   const router = useRouter();
   const store = useStore();
-  const me = creatorFor(store.me.creatorId);
+  const me = useMyCreator();
   const [search, setSearch] = useState(params.get("q") || "");
   const [niche, setNiche] = useState(params.get("niche") || "");
   const [platform, setPlatform] = useState(params.get("platform") || "");
@@ -107,7 +112,7 @@ export function Campaigns({ savedOnly = false }: { savedOnly?: boolean }) {
         (!type || c.type === type) &&
         (!language || c.language === language) &&
         c.min <= budget &&
-        (!eligible || c.followers <= me.followers) &&
+        (!eligible || meetsRequirements(c, me)) &&
         (!urgent || c.urgent),
     )
     .sort((a, b) =>
@@ -358,15 +363,19 @@ export function Campaigns({ savedOnly = false }: { savedOnly?: boolean }) {
 }
 export function CampaignDetail({ slug }: { slug: string }) {
   const store = useStore();
-  const me = creatorFor(store.me.creatorId);
+  const me = useMyCreator();
   const router = useRouter();
+  const params = useSearchParams();
   const campaign = mergeCampaigns(store.campaigns).find((c) => c.slug === slug);
-  const [open, setOpen] = useState(false);
+  // Pre-fill the quote from the creator's own rate card when it covers the brief.
+  const rateQuote = campaign && suggestedQuote(campaign, me);
+  // Feed cards link here with ?apply=1 to open the pitch straight away.
+  const [open, setOpen] = useState(params.get("apply") === "1");
   const [selected, setSelected] = useState<string[]>([]);
   const [success, setSuccess] = useState(false);
   const form = useForm<ApplicationForm>({
     resolver: zodResolver(applicationSchema),
-    defaultValues: { pitch: "", quote: campaign?.min || 5000 },
+    defaultValues: { pitch: "", quote: rateQuote || campaign?.min || 5000 },
   });
   if (!campaign)
     return (
@@ -386,6 +395,7 @@ export function CampaignDetail({ slug }: { slug: string }) {
       a.status !== "Withdrawn",
   );
   const canApply = store.role === "Creator";
+  const fit = campaignFit(c, me);
   const submit = (v: ApplicationForm) => {
     const ok = store.apply({
       id: crypto.randomUUID(),
@@ -479,21 +489,15 @@ export function CampaignDetail({ slug }: { slug: string }) {
             <h2>Your creative fit</h2>
             <div className="eligibility">
               {[
-                [
-                  `${formatCount(c.followers)}+ followers`,
-                  me.followers >= c.followers,
-                ],
+                [`${campaignPlatforms(c).join(" or ")} creator`, fit.platform],
+                [`${formatCount(c.followers)}+ followers`, fit.followers],
                 ...(c.minEngagement
-                  ? [
-                      [
-                        `${c.minEngagement}%+ engagement`,
-                        me.engagement >= c.minEngagement,
-                      ],
-                    ]
+                  ? [[`${c.minEngagement}%+ engagement`, fit.engagement]]
                   : []),
-                [`${c.niche} content`, me.niche === c.niche],
-                [`${c.city} location`, servesCity(c.city, me.city)],
-                [`${c.language} content`, me.languages.includes(c.language)],
+                [`${c.niche} content`, fit.niche],
+                [`${c.city} location`, fit.city],
+                [`${c.language} content`, fit.language],
+                [`Open to ${c.type.toLowerCase()} collabs`, fit.collabType],
               ].map(([text, qualifies]) => (
                 <div key={text as string}>
                   {store.role === "Creator" ? (
@@ -514,6 +518,13 @@ export function CampaignDetail({ slug }: { slug: string }) {
                 </div>
               ))}
             </div>
+            {store.role === "Creator" &&
+              Object.values(fit).some((ok) => !ok) && (
+                <Link className="text-button" href="/c/profile">
+                  Missing something you have? Update your profile
+                  <ArrowUpRight size={16} />
+                </Link>
+              )}
             <h2>Timeline & usage rights</h2>
             <p>
               The campaign closes to applications on{" "}
@@ -633,8 +644,12 @@ export function CampaignDetail({ slug }: { slug: string }) {
         </button>
       </div>
       <Dialog
-        open={open}
-        onOpenChange={setOpen}
+        open={open && canApply && !applied && c.status === "Live"}
+        onOpenChange={(o) => {
+          setOpen(o);
+          if (!o && params.get("apply"))
+            router.replace(`/campaigns/${c.slug}`, { scroll: false });
+        }}
         title="Make your first impression count."
         description={`Your pitch for ${brandName}. Show them why you’re the right creative fit.`}
       >
@@ -659,6 +674,9 @@ export function CampaignDetail({ slug }: { slug: string }) {
               type="number"
               {...form.register("quote", { valueAsNumber: true })}
             />
+            {rateQuote ? (
+              <small>Pre-filled from your rate card. Adjust it freely.</small>
+            ) : null}
             {form.formState.errors.quote && (
               <span className="error">
                 {form.formState.errors.quote.message}
@@ -668,7 +686,7 @@ export function CampaignDetail({ slug }: { slug: string }) {
           <label className="field">
             <span>Choose work to showcase</span>
             <div className="showcase-picker">
-              {me.content.slice(0, 3).map((item) => (
+              {[...store.portfolio, ...me.content].slice(0, 3).map((item) => (
                 <button
                   type="button"
                   className={selected.includes(item.id) ? "selected" : ""}

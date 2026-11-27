@@ -188,6 +188,21 @@ test("verification badges reflect each poster's actual status", async ({
   await expect(page.getByText("Verified partner")).toBeVisible();
 });
 
+test("creator feed card saves and opens the pitch dialog", async ({ page }) => {
+  await page.goto("/c/dashboard");
+  await page.getByLabel("Viewing role").selectOption("Creator");
+  const card = page.locator(".feed-card").first();
+  const save = card.getByRole("button", { name: /^Save / });
+  await expect(save).toHaveAttribute("aria-pressed", "false");
+  await save.click();
+  await expect(save).toHaveAttribute("aria-pressed", "true");
+  await card.getByRole("button", { name: /^Apply to / }).click();
+  await expect(page).toHaveURL(/\/campaigns\/.+\?apply=1/);
+  await expect(page.getByLabel("Your creative pitch")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page).not.toHaveURL(/apply=1/);
+});
+
 test("dashboard activity only shows the viewer's own applications", async ({
   page,
 }) => {
@@ -579,6 +594,8 @@ test("media kit shows per-platform insights, playable work links and labelled br
 
   // The demo creator adds a real YouTube link and a past collab.
   await page.goto("/c/profile");
+  // The editor is a lazy chunk; wait for it to hydrate before typing.
+  await page.waitForLoadState("networkidle");
   await page
     .getByLabel("Link to the post or video")
     .fill("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
@@ -609,4 +626,31 @@ test("media kit shows per-platform insights, playable work links and labelled br
     .filter({ hasText: "Chai Collective" });
   await expect(collab).toContainText("Shared by creator");
   await expect(collab).toContainText("Their most-saved post this year");
+});
+test("campaign fit reads the creator's saved profile", async ({ page }) => {
+  await page.goto("/campaigns/tech-unboxed");
+  await page.getByLabel("Viewing role").selectOption("Creator");
+  const row = page.locator(".eligibility > div").filter({
+    hasText: "Hinglish content",
+  });
+  await expect(row).toContainText("Check with brand");
+  await expect(
+    page.getByRole("link", { name: /Update your profile/ }),
+  ).toBeVisible();
+
+  await page.goto("/c/profile");
+  await page.waitForLoadState("networkidle");
+  await page
+    .getByRole("group", { name: "Languages you create in" })
+    .getByRole("button", { name: "Hinglish" })
+    .click();
+  await page.getByLabel("Instagram engagement rate (%)").fill("5.5");
+  await page.getByLabel("Instagram Reel (₹)").fill("15000");
+  await page.getByRole("button", { name: "Save profile" }).click();
+  await expect(page.getByText("Your profile is updated.")).toBeVisible();
+
+  await page.goto("/campaigns/tech-unboxed");
+  await expect(row).toContainText("You qualify");
+  await page.goto("/creator/aanya.sharma");
+  await expect(page.getByText(/Hinglish/).first()).toBeVisible();
 });

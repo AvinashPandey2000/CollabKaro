@@ -1159,6 +1159,224 @@ summary:focus-visible {
   align-items: center;
   gap: 4px;
 }
+/* Creator feed row. Hover tints the border and fades in a pre-rendered
+   shadow (opacity only), with no lift: it's passed dozens of times a scroll. */
+.feed-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  transition: border-color 0.2s ease;
+}
+.feed-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 13px 40px #3b27401a;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+/* A dark shadow vanishes on the near-black canvas; a faint brand glow reads
+   as lift instead. */
+[data-theme="dark"] .feed-card::before {
+  box-shadow: 0 14px 36px -10px
+    color-mix(in oklab, var(--brand) 24%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .feed-card:hover {
+    border-color: color-mix(in oklab, var(--brand) 28%, var(--border));
+  }
+  .feed-card:hover::before {
+    opacity: 1;
+  }
+  .feed-card-title:hover h3 {
+    color: var(--brand);
+  }
+}
+/* After the hover rule so keyboard focus keeps the stronger tint. */
+.feed-card:has(:focus-visible) {
+  border-color: color-mix(in oklab, var(--brand) 45%, var(--border));
+}
+.feed-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.feed-card-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.feed-card-thumb {
+  position: relative;
+  flex: 0 0 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--tint);
+}
+.feed-card-thumb img {
+  object-fit: cover;
+}
+.feed-card-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.feed-card-brand-row > .badge {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 3px 7px;
+}
+.feed-card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.feed-card-brand .monogram {
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+/* Two lines max keeps facts and actions aligned across a grid row; the full
+   title is on the campaign page and in the link's accessible name. */
+.feed-card-title h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.6em;
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+/* Requirements the creator is checked against; unmet ones turn coral, mixed
+   toward ink so the text keeps its contrast in both themes. */
+.feed-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+.feed-card-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.feed-card-meta li.miss {
+  color: color-mix(in oklab, var(--accent) 72%, var(--ink));
+  font-weight: 600;
+}
+.feed-card-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.feed-card-facts dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.feed-card-facts dd {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 0 0;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+.feed-card-facts dd svg {
+  color: var(--muted);
+}
+.feed-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+/* Once applied, the action slot reports the real status instead. */
+.feed-card-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 9px;
+  color: var(--muted);
+  transition: background-color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .feed-card-status:hover {
+    background: var(--tint);
+  }
+}
+.feed-save {
+  gap: 8px;
+}
+.feed-save.saved {
+  background: var(--brand-soft);
+  border-color: transparent;
+  color: var(--brand);
+}
+.feed-save-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+.feed-save-icon > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.feed-save-icon > .feed-save-ring {
+  inset: -6px;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+}
+/* Reserve room for "Saved" so the button doesn't resize on toggle. */
+.feed-save-label {
+  min-width: 3.4em;
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .feed-card-thumb {
+    flex-basis: 56px;
+    height: 56px;
+  }
+  /* The dashboard grid un-hides its third card with display: block. */
+  .app-main .campaign-grid > .feed-card:nth-child(3) {
+    display: flex;
+  }
+  .feed-card-actions > * {
+    flex: 1;
+  }
+}
 .campaign-reassurance {
   display: flex;
   justify-content: center;
@@ -2950,11 +3168,17 @@ li[aria-selected="true"] > .multi-check {
 .dashboard-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
+  gap: 16px;
   margin-bottom: 24px;
 }
 .dashboard-stats .panel {
   padding: 20px;
+  transition: border-color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-stats .panel:hover {
+    border-color: color-mix(in oklab, var(--brand) 28%, var(--border));
+  }
 }
 .dashboard-stats .panel > span {
   display: flex;
@@ -2972,16 +3196,13 @@ li[aria-selected="true"] > .multi-check {
   font-size: 38px;
   margin-top: 15px;
 }
-.dashboard-stats small {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 8px;
-}
 .dashboard-middle {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 24px;
+}
+.dashboard-middle + .dashboard-middle {
+  margin-top: 24px;
 }
 .dashboard-middle .section-header {
   margin-bottom: 16px;
@@ -3016,7 +3237,7 @@ li[aria-selected="true"] > .multi-check {
   width: 135px;
   height: 135px;
   border-radius: 50%;
-  background: conic-gradient(var(--brand) 84%, var(--brand-soft) 0);
+  background: conic-gradient(var(--brand) var(--pct, 0%), var(--brand-soft) 0);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -3041,7 +3262,7 @@ li[aria-selected="true"] > .multi-check {
   font-size: 12px;
   color: var(--muted);
 }
-.profile-strength h3 {
+.profile-strength h2 {
   font-size: 20px;
 }
 .profile-strength p {
@@ -3049,8 +3270,8 @@ li[aria-selected="true"] > .multi-check {
   max-width: 250px;
 }
 .workspace-section {
-  margin-top: 35px;
-  margin-bottom: 35px;
+  margin-top: 32px;
+  margin-bottom: 32px;
 }
 .workspace-section .section-header h2 {
   font-size: 25px;
@@ -3119,6 +3340,162 @@ li[aria-selected="true"] > .multi-check {
   color: var(--brand);
   background: var(--brand-soft);
   flex-shrink: 0;
+}
+/* Creator dashboard: an app screen, so an app-sized title, one divided stat
+   strip, flat meters instead of rings, and figures in tabular digits. The
+   full violet stays on small marks; its soft tint carries the areas. */
+.dashboard.creator .workspace-heading h1 {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.dashboard.creator .workspace-heading p {
+  max-width: 72ch;
+  font-size: 14px;
+}
+.dashboard.creator .dashboard-stats {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+}
+.dashboard.creator .dashboard-stats .panel {
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 0.2s ease;
+}
+.dashboard.creator .dashboard-stats .panel + .panel {
+  border-left: 1px solid var(--border);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dashboard.creator .dashboard-stats .panel:hover {
+    background: var(--tint);
+  }
+}
+.dashboard.creator .dashboard-stats .panel > span {
+  font-size: 13px;
+}
+.dashboard.creator .dashboard-stats .panel > span svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.dashboard.creator .dashboard-stats strong {
+  margin-top: 12px;
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dashboard.creator .workspace-section .section-header h2,
+.dashboard.creator .profile-meter h2 {
+  font-size: 20px;
+}
+.dashboard.creator .dashboard-middle > .panel {
+  display: flex;
+  flex-direction: column;
+}
+.earnings-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.earnings-figure strong {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+/* A flat track at the true ratio: the soft tint is the whole, the brand
+   fill is the part. */
+.meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--brand-soft);
+}
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+}
+.meter-note {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.deal-figures {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.deal-figures strong {
+  display: block;
+  font-size: 13px;
+}
+.deal-figures small {
+  margin-top: 4px;
+}
+.panel-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.profile-meter h2 {
+  margin-bottom: 16px;
+}
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.meter-head strong {
+  font-size: 16px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.profile-meter > p:not(.meter-head) {
+  margin: 16px 0;
+  font-size: 13px;
+}
+.profile-meter .text-button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+@media (max-width: 1023px) {
+  .dashboard.creator .dashboard-stats .panel:nth-child(odd) {
+    border-left: 0;
+  }
+  .dashboard.creator .dashboard-stats .panel:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}
+@media (max-width: 767px) {
+  .dashboard.creator .workspace-heading h1 {
+    font-size: 24px;
+  }
+  .dashboard.creator .dashboard-stats .panel {
+    padding: 16px;
+  }
+  .dashboard.creator .dashboard-stats strong {
+    font-size: 26px;
+  }
 }
 .status-applied,
 .status-viewed {
@@ -4724,7 +5101,7 @@ li[aria-selected="true"] > .multi-check {
     gap: 10px;
     flex-wrap: wrap;
   }
-  .profile-strength h3 {
+  .profile-strength h2 {
     font-size: 18px;
   }
   .workspace-heading h1 {
@@ -5798,8 +6175,8 @@ li[aria-selected="true"] > .multi-check {
     height: 115px;
     margin-bottom: 20px;
   }
-  .profile-strength h3 {
-    font-size: 22px;
+  .profile-strength h2 {
+    font-size: 20px;
   }
   .profile-strength p {
     max-width: 290px;

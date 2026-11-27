@@ -1,0 +1,2120 @@
+{
+ "url": "http://localhost:3000/_taste/after.html",
+ "at": "2026-10-24T19:23:53.939Z",
+ "allow": [
+  "palette-purple"
+ ],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 2,
+   "filled": [
+    0.73,
+    0.88
+   ],
+   "motion": {
+    "elements": 1,
+    "css": 1,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 1375,
+     "screens": 1.5,
+     "words": 279,
+     "img": 3,
+     "video": 0,
+     "canvas": 0,
+     "svg": 55,
+     "sections": 2,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hey Aanya, let’s collab.",
+     "words": 4,
+     "chars": 24,
+     "lines": 1,
+     "size": 28,
+     "vw": 1.9,
+     "font": "heading",
+     "weight": 750,
+     "tracking": -0.02,
+     "leading": 1.1,
+     "top": 145,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Hey Aanya, let’s collab.",
+     "words": 4,
+     "lines": 1,
+     "size": 28,
+     "font": "heading"
+    },
+    "headings": [
+     {
+      "text": "Hey Aanya, let’s collab.",
+      "words": 4,
+      "chars": 24,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "heading",
+      "weight": 750,
+      "tracking": -0.02,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 145,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "2",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 295,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "1",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.16,
+      "top": 295,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "1",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.16,
+      "top": 295,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "0",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.16,
+      "top": 295,
+      "tag": "strong",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 5,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "body",
+       "share": 0.83,
+       "mono": false
+      },
+      {
+       "family": "heading",
+       "share": 0.17,
+       "mono": false
+      },
+      {
+       "family": "ui-monospace",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      26,
+      28,
+      30
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "body",
+      "size": 12,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 5.9
+     },
+     "measureChars": 93,
+     "max": {
+      "size": 30,
+      "vw": 2.1,
+      "font": "heading",
+      "text": "2"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "ui-monospace"
+     ],
+     "monoSamples": [],
+     "microLabels": 2,
+     "microLabelShare": 0.022,
+     "microSamples": [
+      "CREATOR WORKSPACE",
+      "YOUR CREATOR CORNER"
+     ],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 13
+    },
+    "eyebrows": [
+     {
+      "text": "YOUR CREATOR CORNER",
+      "above": "Hey Aanya, let’s collab.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 117
+     },
+     {
+      "text": "Applications sent",
+      "above": "2",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 264
+     },
+     {
+      "text": "Shortlisted",
+      "above": "1",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 264
+     },
+     {
+      "text": "Active collabs",
+      "above": "1",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 264
+     },
+     {
+      "text": "Saved campaigns",
+      "above": "0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 264
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#fbfaf7",
+     "bodyBgHsl": {
+      "h": 45,
+      "s": 0.33,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [],
+     "textColors": [
+      {
+       "color": "#666274",
+       "share": 0.55
+      },
+      {
+       "color": "#0e0b1f",
+       "share": 0.35
+      },
+      {
+       "color": "#6c3bff",
+       "share": 0.05
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.03
+      },
+      {
+       "color": "#aa431e",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#6c3bff",
+      "hsl": {
+       "h": 255,
+       "s": 1,
+       "l": 0.62
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 13,
+     "inHero": 13,
+     "radius": 9,
+     "height": 42,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Dashboard",
+      "Dashboard",
+      "Find a collab",
+      "Save"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 7,
+     "hairlineSamples": [
+      "header.header 1440px",
+      "aside.sidebar 220px",
+      "dl.feed-card-facts 334px",
+      "dl.feed-card-facts 334px",
+      "dl.feed-card-facts 334px"
+     ],
+     "outlinedBoxes": 9,
+     "dashed": 1,
+     "blurred": 0,
+     "roundedBoxes": 9,
+     "boxRadius": 13,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 453
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 7,
+     "fixed": true,
+     "height": 79,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "heading",
+     "body",
+     "body fallback",
+     "hindi fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 1375,
+    "margins": {
+     "left": 30,
+     "right": 59
+    },
+    "sections": [
+     {
+      "sel": "section.workspace-section",
+      "tag": "section",
+      "top": 393,
+      "height": 362,
+      "words": 86,
+      "media": 0,
+      "middle": 54,
+      "heading": {
+       "text": "A few collabs with your name on them.",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 256,
+      "right": 55,
+      "textLeft": 256,
+      "textRight": 56,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.dashboard-middle",
+      "tag": "div",
+      "top": 787,
+      "height": 266,
+      "words": 60,
+      "media": 0,
+      "middle": 259,
+      "heading": {
+       "text": "Your application updates",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 282,
+      "right": 0,
+      "textLeft": 282,
+      "textRight": -83,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.dashboard-middle",
+      "tag": "div",
+      "top": 1077,
+      "height": 237,
+      "words": 48,
+      "media": 0,
+      "middle": 101,
+      "heading": {
+       "text": "Your collab earnings.",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 282,
+      "right": 62,
+      "textLeft": 282,
+      "textRight": 62,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hey Aanya, let’s collab.",
+      "size": 28,
+      "top": 145,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 256,
+      "n": 3
+     },
+     {
+      "x": 282,
+      "n": 2
+     },
+     {
+      "x": 962,
+      "n": 2
+     },
+     {
+      "x": 351,
+      "n": 1
+     },
+     {
+      "x": 739,
+      "n": 1
+     },
+     {
+      "x": 1127,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 10,
+    "bodySize": 12,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.07,
+    "voidBox": {
+     "x": 600,
+     "y": 300,
+     "w": 720,
+     "h": 120
+    }
+   },
+   "app": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "dark": false,
+    "ground": "#fbfaf7",
+    "sidebar": {
+     "w": 220,
+     "tag": "aside",
+     "links": 8,
+     "share": 0.15
+    },
+    "topbar": {
+     "h": 79
+    },
+    "canvas": {
+     "left": 36,
+     "right": 36
+    },
+    "hero": {
+     "text": "Hey Aanya, let’s collab.",
+     "words": 4,
+     "chars": 24,
+     "lines": 1,
+     "size": 28,
+     "vw": 1.9,
+     "font": "heading",
+     "weight": 750,
+     "tracking": -0.02,
+     "leading": 1.1,
+     "top": 145,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 9,
+     "firstScreen": 7,
+     "ragged": [],
+     "voids": [
+      {
+       "gap": 43,
+       "at": 652,
+       "panel": "Your style. Our festive collection."
+      },
+      {
+       "gap": 43,
+       "at": 652,
+       "panel": "Take your community for a ride."
+      }
+     ]
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 10,
+     "radii": [
+      [
+       13,
+       8
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "heavyBorders": 0,
+     "borderSamples": [],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 3,
+     "hues": 1,
+     "samples": [
+      {
+       "hue": 258,
+       "size": 64,
+       "radius": "9px"
+      },
+      {
+       "hue": 258,
+       "size": 64,
+       "radius": "9px"
+      },
+      {
+       "hue": 258,
+       "size": 64,
+       "radius": "9px"
+      }
+     ]
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 1,
+     "tabularShare": 1,
+     "kpiMax": 16
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.35,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      26,
+      28
+     ]
+    },
+    "title": {
+     "text": "Hey Aanya, let’s collab.",
+     "size": 28,
+     "top": 145
+    },
+    "colourShare": 0.023
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 2,
+   "filled": [
+    0.79,
+    0.87
+   ],
+   "motion": {
+    "elements": 1,
+    "css": 1,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 1571,
+     "screens": 1.5,
+     "words": 247,
+     "img": 3,
+     "video": 0,
+     "canvas": 0,
+     "svg": 55,
+     "sections": 2,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hey Aanya, let’s collab.",
+     "words": 4,
+     "chars": 24,
+     "lines": 1,
+     "size": 28,
+     "vw": 3.6,
+     "font": "heading",
+     "weight": 750,
+     "tracking": -0.02,
+     "leading": 1.1,
+     "top": 127,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Hey Aanya, let’s collab.",
+     "words": 4,
+     "lines": 1,
+     "size": 28,
+     "font": "heading"
+    },
+    "headings": [
+     {
+      "text": "collabkaro.",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "heading",
+      "weight": 800,
+      "tracking": -0.042,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.23,
+      "top": 16,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Hey Aanya, let’s collab.",
+      "words": 4,
+      "chars": 24,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "heading",
+      "weight": 750,
+      "tracking": -0.02,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.51,
+      "top": 127,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "2",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.29,
+      "top": 303,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "1",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.29,
+      "top": 303,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "1",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.29,
+      "top": 420,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "0",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.29,
+      "top": 420,
+      "tag": "strong",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 6,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "body",
+       "share": 0.83,
+       "mono": false
+      },
+      {
+       "family": "heading",
+       "share": 0.17,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      26,
+      28,
+      30
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "body",
+      "size": 12,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 5.9
+     },
+     "measureChars": 34,
+     "max": {
+      "size": 30,
+      "vw": 3.9,
+      "font": "heading",
+      "text": "2"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 2,
+     "microLabelShare": 0.025,
+     "microSamples": [
+      "CREATOR WORKSPACE",
+      "YOUR CREATOR CORNER"
+     ],
+     "upperShare": 0.03,
+     "centerShare": 0.01,
+     "smallText": 15
+    },
+    "eyebrows": [
+     {
+      "text": "YOUR CREATOR CORNER",
+      "above": "Hey Aanya, let’s collab.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 99
+     },
+     {
+      "text": "Applications sent",
+      "above": "2",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 271
+     },
+     {
+      "text": "Shortlisted",
+      "above": "1",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 271
+     },
+     {
+      "text": "Active collabs",
+      "above": "1",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 389
+     },
+     {
+      "text": "Saved campaigns",
+      "above": "0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 389
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#fbfaf7",
+     "bodyBgHsl": {
+      "h": 45,
+      "s": 0.33,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [],
+     "textColors": [
+      {
+       "color": "#666274",
+       "share": 0.56
+      },
+      {
+       "color": "#0e0b1f",
+       "share": 0.33
+      },
+      {
+       "color": "#6c3bff",
+       "share": 0.05
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.03
+      },
+      {
+       "color": "#aa431e",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#6c3bff",
+      "hsl": {
+       "h": 255,
+       "s": 1,
+       "l": 0.62
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 10,
+     "inHero": 10,
+     "radius": 9,
+     "height": 42,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Dashboard",
+      "Dashboard",
+      "Find a collab",
+      "Save"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 4,
+     "hairlineSamples": [
+      "header.header 768px",
+      "aside.sidebar 180px",
+      "a.panel 271px",
+      "a.panel 271px"
+     ],
+     "outlinedBoxes": 8,
+     "dashed": 1,
+     "blurred": 0,
+     "roundedBoxes": 8,
+     "boxRadius": 13,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 71,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "heading",
+     "body",
+     "body fallback",
+     "hindi fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 1571,
+    "margins": {
+     "left": 21,
+     "right": 41
+    },
+    "sections": [
+     {
+      "sel": "div.dashboard-stats",
+      "tag": "div",
+      "top": 250,
+      "height": 236,
+      "words": 7,
+      "media": 0,
+      "middle": 166,
+      "heading": null,
+      "left": 250,
+      "right": 137,
+      "textLeft": 250,
+      "textRight": 137,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.workspace-section",
+      "tag": "section",
+      "top": 518,
+      "height": 401,
+      "words": 61,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "A few collabs with your name on them.",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 202,
+      "right": 41,
+      "textLeft": 202,
+      "textRight": 47,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.dashboard-middle",
+      "tag": "div",
+      "top": 951,
+      "height": 294,
+      "words": 60,
+      "media": 0,
+      "middle": 14,
+      "heading": {
+       "text": "Your application updates",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 223,
+      "right": 0,
+      "textLeft": 223,
+      "textRight": -298,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.dashboard-middle",
+      "tag": "div",
+      "top": 1269,
+      "height": 275,
+      "words": 48,
+      "media": 0,
+      "middle": 84,
+      "heading": {
+       "text": "Your collab earnings.",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 223,
+      "right": 43,
+      "textLeft": 223,
+      "textRight": 43,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hey Aanya, let’s collab.",
+      "size": 28,
+      "top": 127,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 202,
+      "n": 3
+     },
+     {
+      "x": 223,
+      "n": 2
+     },
+     {
+      "x": 504,
+      "n": 2
+     },
+     {
+      "x": 297,
+      "n": 1
+     },
+     {
+      "x": 577,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 9,
+    "bodySize": 12,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "dark": false,
+    "ground": "#fbfaf7",
+    "sidebar": {
+     "w": 180,
+     "tag": "aside",
+     "links": 8,
+     "share": 0.23
+    },
+    "topbar": {
+     "h": 71
+    },
+    "canvas": {
+     "left": 22,
+     "right": 12
+    },
+    "hero": {
+     "text": "Hey Aanya, let’s collab.",
+     "words": 4,
+     "chars": 24,
+     "lines": 1,
+     "size": 28,
+     "vw": 3.6,
+     "font": "heading",
+     "weight": 750,
+     "tracking": -0.02,
+     "leading": 1.1,
+     "top": 127,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 8,
+     "firstScreen": 6,
+     "ragged": [],
+     "voids": [
+      {
+       "gap": 44,
+       "at": 1180,
+       "panel": "Good conversations."
+      }
+     ]
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 13,
+     "radii": [
+      [
+       13,
+       7
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "heavyBorders": 0,
+     "borderSamples": [],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 2,
+     "hues": 1,
+     "samples": [
+      {
+       "hue": 258,
+       "size": 64,
+       "radius": "9px"
+      },
+      {
+       "hue": 258,
+       "size": 64,
+       "radius": "9px"
+      }
+     ]
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 1,
+     "tabularShare": 1,
+     "kpiMax": 16
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.4,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      26,
+      28
+     ]
+    },
+    "title": {
+     "text": "Hey Aanya, let’s collab.",
+     "size": 28,
+     "top": 127
+    },
+    "colourShare": 0.03
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.74,
+    0.87,
+    0.86,
+    0.81
+   ],
+   "motion": {
+    "elements": 1,
+    "css": 1,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 2739,
+     "screens": 3.2,
+     "words": 245,
+     "img": 3,
+     "video": 0,
+     "canvas": 0,
+     "svg": 55,
+     "sections": 2,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hey Aanya, let’s collab.",
+     "words": 4,
+     "chars": 24,
+     "lines": 1,
+     "size": 24,
+     "vw": 6.2,
+     "font": "heading",
+     "weight": 750,
+     "tracking": -0.02,
+     "leading": 1.1,
+     "top": 123,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Hey Aanya, let’s collab.",
+     "words": 4,
+     "lines": 1,
+     "size": 24,
+     "font": "heading"
+    },
+    "headings": [
+     {
+      "text": "Hey Aanya, let’s collab.",
+      "words": 4,
+      "chars": 24,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "heading",
+      "weight": 750,
+      "tracking": -0.02,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 123,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "2",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 339,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "1",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.37,
+      "top": 339,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "1",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 442,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "0",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "heading",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.37,
+      "top": 442,
+      "tag": "strong",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 5,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "body",
+       "share": 0.8,
+       "mono": false
+      },
+      {
+       "family": "heading",
+       "share": 0.2,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      21,
+      24,
+      26
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "body",
+      "size": 12,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 5.9
+     },
+     "measureChars": 47,
+     "max": {
+      "size": 26,
+      "vw": 6.7,
+      "font": "heading",
+      "text": "2"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 1,
+     "microLabelShare": 0.014,
+     "microSamples": [
+      "YOUR CREATOR CORNER"
+     ],
+     "upperShare": 0.01,
+     "centerShare": 0.01,
+     "smallText": 12
+    },
+    "eyebrows": [
+     {
+      "text": "YOUR CREATOR CORNER",
+      "above": "Hey Aanya, let’s collab.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 11,
+      "top": 94
+     },
+     {
+      "text": "Applications sent",
+      "above": "2",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 307
+     },
+     {
+      "text": "Shortlisted",
+      "above": "1",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 307
+     },
+     {
+      "text": "Active collabs",
+      "above": "1",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 411
+     },
+     {
+      "text": "Saved campaigns",
+      "above": "0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 411
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#fbfaf7",
+     "bodyBgHsl": {
+      "h": 45,
+      "s": 0.33,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 625,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#666274",
+       "share": 0.6
+      },
+      {
+       "color": "#0e0b1f",
+       "share": 0.29
+      },
+      {
+       "color": "#6c3bff",
+       "share": 0.05
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.04
+      },
+      {
+       "color": "#aa431e",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#6c3bff",
+      "hsl": {
+       "h": 255,
+       "s": 1,
+       "l": 0.62
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 9,
+     "inHero": 3,
+     "radius": 9,
+     "height": 42,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Dashboard",
+      "Find a collab"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 7,
+     "hairlineSamples": [
+      "header.header 390px",
+      "dl.feed-card-facts 316px",
+      "dl.feed-card-facts 316px",
+      "dl.feed-card-facts 316px",
+      "div.activity-row 308px"
+     ],
+     "outlinedBoxes": 9,
+     "dashed": 1,
+     "blurred": 0,
+     "roundedBoxes": 9,
+     "boxRadius": 13,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 66,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "heading",
+     "body",
+     "body fallback",
+     "hindi fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 2739,
+    "margins": {
+     "left": 18,
+     "right": 31
+    },
+    "sections": [
+     {
+      "sel": "div.workspace-heading",
+      "tag": "div",
+      "top": 94,
+      "height": 171,
+      "words": 26,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Hey Aanya, let’s collab.",
+       "size": 24,
+       "tag": "h1"
+      },
+      "left": 18,
+      "right": 31,
+      "textLeft": 18,
+      "textRight": 31,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.dashboard-stats",
+      "tag": "div",
+      "top": 290,
+      "height": 208,
+      "words": 7,
+      "media": 0,
+      "middle": 71,
+      "heading": null,
+      "left": 57,
+      "right": 47,
+      "textLeft": 57,
+      "textRight": 47,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.workspace-section",
+      "tag": "section",
+      "top": 528,
+      "height": 1038,
+      "words": 86,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "A few collabs with your name on them.",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 24,
+      "textLeft": 18,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.dashboard-middle",
+      "tag": "div",
+      "top": 1597,
+      "height": 544,
+      "words": 60,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Your application updates",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 41,
+      "right": 50,
+      "textLeft": 41,
+      "textRight": -213,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.dashboard-middle",
+      "tag": "div",
+      "top": 2164,
+      "height": 490,
+      "words": 48,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Your collab earnings.",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 41,
+      "right": 41,
+      "textLeft": 41,
+      "textRight": 41,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hey Aanya, let’s collab.",
+      "size": 24,
+      "top": 123,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 41,
+      "n": 4
+     },
+     {
+      "x": 18,
+      "n": 3
+     },
+     {
+      "x": 105,
+      "n": 3
+     }
+    ],
+    "leftBlocks": 10,
+    "bodySize": 12,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "dark": false,
+    "ground": "#fbfaf7",
+    "sidebar": null,
+    "topbar": {
+     "h": 66
+    },
+    "canvas": {
+     "left": 18,
+     "right": 18
+    },
+    "hero": {
+     "text": "Hey Aanya, let’s collab.",
+     "words": 4,
+     "chars": 24,
+     "lines": 1,
+     "size": 24,
+     "vw": 6.2,
+     "font": "heading",
+     "weight": 750,
+     "tracking": -0.02,
+     "leading": 1.1,
+     "top": 123,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 8,
+     "firstScreen": 2,
+     "ragged": [],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 11,
+     "radii": [
+      [
+       13,
+       8
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "heavyBorders": 0,
+     "borderSamples": [],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 3,
+     "hues": 1,
+     "samples": [
+      {
+       "hue": 258,
+       "size": 56,
+       "radius": "9px"
+      },
+      {
+       "hue": 258,
+       "size": 56,
+       "radius": "9px"
+      },
+      {
+       "hue": 258,
+       "size": 56,
+       "radius": "9px"
+      }
+     ]
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 1,
+     "tabularShare": 1,
+     "kpiMax": 16
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.44,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      21,
+      24
+     ]
+    },
+    "title": {
+     "text": "Hey Aanya, let’s collab.",
+     "size": 24,
+     "top": 123
+    },
+    "colourShare": 0.029
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "2 tiny uppercase letter-spaced label(s): \"CREATOR WORKSPACE\", \"YOUR CREATOR CORNER\"",
+   "fix": "Prefer sentence case at body size.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (page background #fbfaf7).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "icon-chips",
+   "width": 1440,
+   "message": "3 icons sit in tinted squares or circles.",
+   "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "panel-void",
+   "width": 1440,
+   "message": "2 card(s) hold a blank band inside: 43px in \"Your style. Our festive collection.\", 43px in \"Take your community for a ride.\".",
+   "fix": "A card stretches to its neighbour only when it has content to fill. Keep a legend or a note directly under its chart (only an action or a total may sit at a stretched card's foot), let a short card keep its own height (align-items: start), and let a filtered block shrink to its rows."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/avinashpandey/Documents/socialMediaNaukri/.taste-skill/after/desktop-fold.jpg",
+   "pages": [
+    "/Users/avinashpandey/Documents/socialMediaNaukri/.taste-skill/after/desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/avinashpandey/Documents/socialMediaNaukri/.taste-skill/after/tablet-fold.jpg",
+   "pages": [
+    "/Users/avinashpandey/Documents/socialMediaNaukri/.taste-skill/after/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/avinashpandey/Documents/socialMediaNaukri/.taste-skill/after/mobile-fold.jpg",
+   "pages": [
+    "/Users/avinashpandey/Documents/socialMediaNaukri/.taste-skill/after/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

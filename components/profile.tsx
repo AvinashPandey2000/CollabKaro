@@ -37,6 +37,7 @@ import {
 } from "@/lib/creator-insights";
 import { platforms } from "@/lib/api";
 import type { Creator } from "@/types";
+import { withProfile } from "@/lib/profile";
 
 // The same platform switcher appears in each section, kept in sync.
 function PlatformTabs({
@@ -88,15 +89,7 @@ export function CreatorProfile({ username }: { username: string }) {
   const store = useStore();
   const c =
     base && base.id === store.me.creatorId
-      ? {
-          ...base,
-          name: store.profile.name || base.name,
-          bio: store.profile.bio || base.bio,
-          city: store.profile.city || base.city,
-          niche: store.profile.niche || base.niche,
-          turnaround: Number(store.profile.turnaround) || base.turnaround,
-          price: Number(store.profile.rate) || base.price,
-        }
+      ? withProfile(base, store.profile)
       : base;
   const router = useRouter();
   const [platform, setPlatform] = useState(c?.platform ?? "Instagram");
@@ -436,19 +429,15 @@ export function CreatorProfile({ username }: { username: string }) {
                 {c.rates.map((r) => (
                   <div className="rate-row" key={r.type}>
                     <span>{r.type}</span>
-                    <strong>
-                      {formatINR(
-                        c.id === store.me.creatorId &&
-                          r.type === "Reel" &&
-                          store.profile.rate
-                          ? Number(store.profile.rate)
-                          : r.price,
-                      )}
-                    </strong>
+                    <strong>{formatINR(r.price)}</strong>
                   </div>
                 ))}
+                {c.rates.length === 0 && (
+                  <p className="muted">No rates added yet.</p>
+                )}
                 <div className="info-box">
-                  Package: 1 reel + 3 stories, from {formatINR(c.price)}
+                  Starting from {formatINR(c.price)}. The final quote depends on
+                  the brief.
                 </div>
               </>
             ) : (
@@ -475,10 +464,12 @@ export function CreatorProfile({ username }: { username: string }) {
               <Check size={17} />
               {c.revisions} revisions included
             </p>
-            <p>
-              <Camera size={17} />
-              Home, studio & outdoor shoots
-            </p>
+            {c.shootTypes.length > 0 && (
+              <p>
+                <Camera size={17} />
+                Shoots: {c.shootTypes.join(", ")}
+              </p>
+            )}
             <h4>Open to</h4>
             <div className="chips">
               {c.collabTypes.map((t) => (

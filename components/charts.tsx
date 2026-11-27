@@ -93,7 +93,7 @@ export function EarningsChart() {
           />
           <Bar
             dataKey="earnings"
-            fill="#6C3BFF"
+            fill="var(--brand)"
             radius={[5, 5, 0, 0]}
             maxBarSize={36}
           />

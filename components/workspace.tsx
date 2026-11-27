@@ -35,10 +35,18 @@ import {
   Info,
 } from "lucide-react";
 import { toast } from "sonner";
-import { campaigns, creatorFor, creators, posters } from "@/lib/api";
+import { creators, posters } from "@/lib/api";
+import { meetsRequirements, useMyCreator } from "@/lib/profile";
 import { useStore } from "@/lib/store";
 import { formatINR, formatCount, campaignValue } from "@/lib/format";
-import { CampaignCard, CreatorCard, DosDonts } from "./cards";
+import {
+  BrandMark,
+  CampaignCard,
+  CampaignFeedCard,
+  CreatorCard,
+  DosDonts,
+  campaignFit,
+} from "./cards";
 import { Empty } from "./marketplace";
 import { SectionHeader } from "./home";
 import { Dialog } from "./ui/dialog";
@@ -49,7 +57,7 @@ import {
   DealDialog,
   DealMilestones,
 } from "./deals";
-import { dealPaid, dealTotal } from "@/lib/budget";
+import { dealPaid, dealTotal, nextDue } from "@/lib/budget";
 import type { Application, Status } from "@/types";
 const EarningsChart = dynamic(
   () => import("./charts").then((m) => m.EarningsChart),
@@ -67,8 +75,157 @@ export function Dashboard({ brand = false }: { brand?: boolean }) {
       ? s.applications.filter((a) => own.some((c) => c.id === a.campaignId))
       : mine
   ).slice(0, 3);
+  const me = useMyCreator();
+  // Live campaigns the creator hasn't applied to yet, best fit first.
+  const feed = brand
+    ? []
+    : all
+        .filter((c) => c.status === "Live")
+        .map((c) => ({
+          c,
+          score:
+            Object.values(campaignFit(c, me)).filter(Boolean).length -
+            (mine.some((a) => a.campaignId === c.id) ? 10 : 0),
+        }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3)
+        .map(({ c }) => c);
+  const count = (n: number, one: string, many = `${one}s`) =>
+    `${n} ${n === 1 ? one : many}`;
+  const hired = mine.filter((a) => a.status === "Hired").length;
+  const shortlisted = mine.filter((a) => a.status === "Shortlisted").length;
+  const fits = all.filter(
+    (c) =>
+      c.status === "Live" &&
+      !mine.some((a) => a.campaignId === c.id) &&
+      meetsRequirements(c, me),
+  ).length;
+  // The heading's second line states where the creator stands today.
+  const standing = [
+    hired > 0 && `${count(hired, "collab")} in progress`,
+    shortlisted > 0 && `${count(shortlisted, "shortlist")} waiting on a brand`,
+  ].filter(Boolean);
+  const finding = `${standing.length ? `${standing.join(", ")}. ` : ""}${count(
+    fits,
+    "open campaign",
+  )} ${fits === 1 ? "fits" : "fit"} your profile.`;
+  const deals = s.deals.filter((d) => d.creatorId === s.me.creatorId);
+  const agreed = deals.reduce((t, d) => t + dealTotal(d), 0);
+  const received = deals.reduce((t, d) => t + dealPaid(d), 0);
+  const upcoming = deals.map((d) => ({ d, m: nextDue(d) })).find(({ m }) => m);
+  const insights = brand ? (
+    <div className="dashboard-middle">
+      <div className="panel">
+        <div className="section-header">
+          <h2>Campaign momentum</h2>
+          <span className="badge soft">SAMPLE DATA</span>
+        </div>
+        <strong className="earnings-total">
+          26 creators engaged
+          <span>
+            <TrendingUp size={15} />
+            +33% this month
+          </span>
+        </strong>
+        <EarningsChart />
+      </div>
+      <div className="panel profile-strength">
+        <div
+          className="strength-ring"
+          style={{ "--pct": "60%" } as React.CSSProperties}
+        >
+          <strong>3/5</strong>
+          <small>Campaigns used</small>
+        </div>
+        <h2>{`${s.plan} plan, room to grow.`}</h2>
+        <p>You have two more campaign slots on your current sample plan.</p>
+        <Link className="text-button" href="/pricing">
+          Explore plans
+          <ArrowUpRight size={16} />
+        </Link>
+      </div>
+    </div>
+  ) : (
+    <div className="dashboard-middle">
+      <div className="panel collab-earnings">
+        <SectionHeader
+          title="Your collab earnings."
+          href="/c/work"
+          link="Open work"
+        />
+        {deals.length ? (
+          <>
+            <p className="earnings-figure">
+              <strong>{formatINR(received)}</strong>
+              <span>received of {formatINR(agreed)} agreed</span>
+            </p>
+            <div
+              className="meter"
+              role="img"
+              aria-label={`${formatINR(received)} of ${formatINR(agreed)} received`}
+            >
+              <span
+                style={{
+                  width: `${agreed ? (received / agreed) * 100 : 0}%`,
+                }}
+              />
+            </div>
+            <small className="meter-note">
+              {upcoming?.m
+                ? `Next: ${upcoming.m.label}, ${formatINR(upcoming.m.amount)}. `
+                : ""}
+              Payments as recorded by each brand.
+            </small>
+            {deals.slice(0, 3).map((d) => {
+              const c = all.find((c) => c.id === d.campaignId);
+              return (
+                <div className="activity-row" key={d.id}>
+                  {c && <BrandMark campaign={c} />}
+                  <div>
+                    <strong>{c?.brand}</strong>
+                    <small>{c?.title}</small>
+                  </div>
+                  <span className="deal-figures">
+                    <strong>{formatINR(dealPaid(d))}</strong>
+                    <small>of {formatINR(dealTotal(d))}</small>
+                  </span>
+                </div>
+              );
+            })}
+          </>
+        ) : (
+          <p className="panel-empty">
+            No deals yet. When a brand hires you, the agreed fee and every
+            payment they record show up here.
+          </p>
+        )}
+      </div>
+      <div className="panel profile-meter">
+        <h2>A strong profile opens doors.</h2>
+        <p className="meter-head">
+          <span>Profile strength</span>
+          <strong>{me.strength}%</strong>
+        </p>
+        <div
+          className="meter"
+          role="progressbar"
+          aria-label="Profile strength"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={me.strength}
+        >
+          <span style={{ width: `${me.strength}%` }} />
+        </div>
+        <p>Add your best work and help brands see what makes you, you.</p>
+        <Link className="text-button" href="/c/profile">
+          Complete your profile
+          <ArrowUpRight size={16} />
+        </Link>
+      </div>
+    </div>
+  );
   return (
-    <>
+    <div className={`dashboard ${brand ? "brand" : "creator"}`}>
       <div className="workspace-heading">
         <div>
           <span className="eyebrow">
@@ -80,9 +237,7 @@ export function Dashboard({ brand = false }: { brand?: boolean }) {
               : `Hey ${s.profile.name?.split(" ")[0] || "Aanya"}, let’s collab.`}
           </h1>
           <p>
-            {brand
-              ? "A little clarity for your next great campaign."
-              : "Your creativity has places to go. Let’s find the next one."}
+            {brand ? "A little clarity for your next great campaign." : finding}
           </p>
         </div>
         <Link
@@ -100,6 +255,7 @@ export function Dashboard({ brand = false }: { brand?: boolean }) {
                 own.filter((c) => c.status === "Live").length,
                 "Live campaigns",
                 Briefcase,
+                "/a/campaigns",
               ],
               [
                 s.applications.filter(
@@ -109,81 +265,51 @@ export function Dashboard({ brand = false }: { brand?: boolean }) {
                 ).length,
                 "New applicants",
                 Users,
+                "/a/campaigns",
               ],
-              [s.conversations.length, "Conversations", MessageCircle],
-              [s.shortlist.length, "Shortlisted creators", Bookmark],
+              [
+                s.conversations.length,
+                "Conversations",
+                MessageCircle,
+                "/messages",
+              ],
+              [
+                s.shortlist.length,
+                "Shortlisted creators",
+                Bookmark,
+                "/a/lists",
+              ],
             ]
           : [
-              [mine.length, "Applications sent", Briefcase],
+              [mine.length, "Applications sent", Briefcase, "/c/applications"],
               [
                 mine.filter((a) => a.status === "Shortlisted").length,
                 "Shortlisted",
                 Star,
+                "/c/applications",
               ],
               [
                 mine.filter((a) => a.status === "Hired").length,
                 "Active collabs",
                 Check,
+                "/c/work",
               ],
-              [s.saved.length, "Saved campaigns", Bookmark],
+              [s.saved.length, "Saved campaigns", Bookmark, "/c/saved"],
             ]
-        ).map(([n, label, Icon]) => {
+        ).map(([n, label, Icon, href]) => {
           const I = Icon as typeof Briefcase;
           return (
-            <div className="panel" key={label as string}>
+            <Link className="panel" key={label as string} href={href as string}>
               <span>
                 <I size={19} />
                 {label as string}
               </span>
               <strong>{n as number}</strong>
-              <small>
-                {brand ? "Your brand activity" : "Your creative journey"}
-              </small>
-            </div>
+            </Link>
           );
         })}
       </div>
-      <div className="dashboard-middle">
-        <div className="panel">
-          <div className="section-header">
-            <h3>{brand ? "Campaign momentum" : "Your earnings, growing."}</h3>
-            <span className="badge soft">SAMPLE DATA</span>
-          </div>
-          <strong className="earnings-total">
-            {brand ? "26 creators engaged" : "₹56,000"}
-            <span>
-              <TrendingUp size={15} />
-              +33% this month
-            </span>
-          </strong>
-          <EarningsChart />
-        </div>
-        <div className="panel profile-strength">
-          <div className="strength-ring">
-            <strong>
-              {brand ? "3/5" : `${creatorFor(s.me.creatorId).strength}%`}
-            </strong>
-            <small>{brand ? "Campaigns used" : "Profile strength"}</small>
-          </div>
-          <h3>
-            {brand
-              ? `${s.plan} plan, room to grow.`
-              : "A strong profile opens doors."}
-          </h3>
-          <p>
-            {brand
-              ? "You have two more campaign slots on your current sample plan."
-              : "Add your best work and help brands see what makes you, you."}
-          </p>
-          <Link
-            className="text-button"
-            href={brand ? "/pricing" : "/c/profile"}
-          >
-            {brand ? "Explore plans" : "Complete your profile"}
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </div>
+      {brand && insights}
       <section className="workspace-section">
         <SectionHeader
           title={
@@ -195,9 +321,11 @@ export function Dashboard({ brand = false }: { brand?: boolean }) {
           link="View all"
         />
         <div className="campaign-grid">
-          {(brand ? own : campaigns).slice(0, 3).map((c) => (
-            <CampaignCard key={c.id} campaign={c} />
-          ))}
+          {brand
+            ? own
+                .slice(0, 3)
+                .map((c) => <CampaignCard key={c.id} campaign={c} />)
+            : feed.map((c) => <CampaignFeedCard key={c.id} campaign={c} />)}
         </div>
       </section>
       <div className="dashboard-middle">
@@ -211,9 +339,13 @@ export function Dashboard({ brand = false }: { brand?: boolean }) {
             const c = all.find((c) => c.id === a.campaignId);
             return (
               <div className="activity-row" key={a.id}>
-                <span className="activity-icon">
-                  <Briefcase size={18} />
-                </span>
+                {!brand && c ? (
+                  <BrandMark campaign={c} />
+                ) : (
+                  <span className="activity-icon">
+                    <Briefcase size={18} />
+                  </span>
+                )}
                 <div>
                   <strong>
                     {brand
@@ -265,7 +397,8 @@ export function Dashboard({ brand = false }: { brand?: boolean }) {
           })}
         </div>
       </div>
-    </>
+      {!brand && insights}
+    </div>
   );
 }
 export function Applications() {

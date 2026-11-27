@@ -20,11 +20,12 @@ import {
   Building2,
   Video as Youtube,
   BriefcaseBusiness as Linkedin,
+  X,
 } from "lucide-react";
 import {
-  creatorFor,
   creators,
   niches,
+  platforms,
   photo,
   covers,
   cities,
@@ -49,7 +50,14 @@ import {
   usageSummary,
 } from "@/lib/campaign-options";
 import { DeliverablesStep, rowSummary } from "./campaign-deliverables";
-import { CampaignCard, DosDonts } from "./cards";
+import { CampaignCard, DosDonts, PlatformIcon } from "./cards";
+import {
+  type ProfilePlatform,
+  profileGaps,
+  rateTypesFor,
+  useMyCreator,
+  withProfile,
+} from "@/lib/profile";
 const authSchema = z.object({
   email: z.email("Enter a valid email address."),
   password: z.string().min(8, "Use at least 8 characters."),
@@ -1240,37 +1248,167 @@ export function CreateCampaign() {
   );
 }
 const profileSchema = z.object({
-  name: z.string().min(2),
-  bio: z.string().min(20),
+  name: z.string().min(2, "Please enter your name."),
+  bio: z.string().min(20, "Write at least 20 characters about you."),
   city: z.string(),
-  language: z.string(),
-  niche: z.string(),
-  rate: z.number().min(0),
-  turnaround: z.number().min(1).max(90),
-  website: z.union([z.literal(""), z.url()]),
+  rate: z.number("Enter a number.").min(0),
+  turnaround: z
+    .number("Enter a number.")
+    .min(1, "At least 1 day.")
+    .max(90, "90 days at most."),
+  revisions: z
+    .number("Enter a number.")
+    .min(0, "0 or more.")
+    .max(10, "10 at most."),
+  website: z.union([z.literal(""), z.url("Enter a full https:// link.")]),
   equipment: z.string(),
   restrictions: z.string(),
 });
 type ProfileValues = z.infer<typeof profileSchema>;
+const COLLAB_TYPES = [
+  "Paid",
+  "Barter",
+  "Affiliate",
+  "UGC",
+  "Event",
+  "Ambassador",
+];
+const SHOOT_TYPES = ["Home", "Studio", "Outdoor", "On location"];
+const toggle = (list: string[], v: string, max = Infinity) =>
+  list.includes(v)
+    ? list.filter((x) => x !== v)
+    : list.length < max
+      ? [...list, v]
+      : list;
+function Toggles({
+  label,
+  options,
+  value,
+  onChange,
+  max,
+}: {
+  label: string;
+  options: string[];
+  value: string[];
+  onChange: (v: string[]) => void;
+  max?: number;
+}) {
+  return (
+    <div className="niche-picker" role="group" aria-label={label}>
+      {options.map((o) => (
+        <button
+          type="button"
+          key={o}
+          aria-pressed={value.includes(o)}
+          className={value.includes(o) ? "selected" : ""}
+          onClick={() => onChange(toggle(value, o, max))}
+        >
+          {o}
+          {value.includes(o) && <Check size={15} />}
+        </button>
+      ))}
+    </div>
+  );
+}
 export function EditProfile() {
   const s = useStore();
-  const c = creatorFor(s.me.creatorId);
+  const c = useMyCreator();
   const form = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
     defaultValues: {
-      name: s.profile.name || c.name,
-      bio: s.profile.bio || c.bio,
-      city: s.profile.city || c.city,
-      language: s.profile.language || "Hindi",
-      niche: s.profile.niche || c.niche,
-      rate: Number(s.profile.rate) || c.price,
-      turnaround: Number(s.profile.turnaround) || c.turnaround,
+      name: c.name,
+      bio: c.bio,
+      city: c.city,
+      rate: c.price,
+      turnaround: c.turnaround,
+      revisions: c.revisions,
       website: s.profile.website || "",
-      equipment: s.profile.equipment || c.equipment.join(", "),
-      restrictions: s.profile.restrictions || c.restrictions.join(", "),
+      equipment: c.equipment.join(", "),
+      restrictions: c.restrictions.join(", "),
     },
   });
+  // The parts brands filter on: kept as lists, saved as JSON / comma strings.
+  const [myNiches, setNiches] = useState(c.niches.slice(0, 3));
+  const [myLanguages, setLanguages] = useState(c.languages);
+  const [collabTypes, setCollabTypes] = useState(c.collabTypes);
+  const [shootTypes, setShootTypes] = useState(c.shootTypes);
+  const [socials, setSocials] = useState<ProfilePlatform[]>(() =>
+    c.platforms.map(({ name, handle, followers, engagement, avgViews }) => ({
+      name,
+      handle,
+      followers,
+      engagement,
+      avgViews,
+    })),
+  );
+  const [rates, setRates] = useState(c.rates);
   const v = form.watch();
+  const on = (p: string) => socials.find((x) => x.name === p);
+  const setSocial = (p: string, patch: Partial<ProfilePlatform>) =>
+    setSocials((list) =>
+      list.map((x) => (x.name === p ? { ...x, ...patch } : x)),
+    );
+  const rateFor = (type: string) => rates.find((r) => r.type === type)?.price;
+  const setRate = (type: string, price: number) =>
+    setRates((list) => [
+      ...list.filter((r) => r.type !== type),
+      ...(price > 0 ? [{ type, price }] : []),
+    ]);
+  const preview = withProfile(c, {
+    niches: myNiches.join(", "),
+    languages: myLanguages.join(", "),
+    collabTypes: collabTypes.join(", "),
+    platforms: JSON.stringify(socials),
+    rates: JSON.stringify(rates),
+    bio: v.bio,
+  });
+  const gaps = profileGaps(preview, s.portfolio.length + c.content.length);
+  const done = gaps.filter((g) => g.done).length;
+  const save = form.handleSubmit((values) => {
+    if (!myNiches.length) return toast.error("Pick at least one niche.");
+    if (!myLanguages.length)
+      return toast.error("Pick at least one language you create in.");
+    const bad = socials.find(
+      (x) =>
+        !x.handle.trim() ||
+        !(x.followers > 0) ||
+        (x.engagement !== undefined &&
+          (x.engagement < 0 || x.engagement > 100)),
+    );
+    if (bad)
+      return toast.error(
+        `Add your ${bad.name} handle, followers and an engagement rate between 0 and 100.`,
+      );
+    // Only keep rate lines for platforms the creator is still on.
+    const active = rateTypesFor(socials.map((x) => x.name));
+    const legacy = new Set(rateTypesFor(platforms));
+    s.updateProfile({
+      ...Object.fromEntries(
+        Object.entries(values).map(([k, v]) => [k, String(v)]),
+      ),
+      niche: myNiches[0],
+      niches: myNiches.join(", "),
+      language: myLanguages[0],
+      languages: myLanguages.join(", "),
+      collabTypes: collabTypes.join(", "),
+      shootTypes: shootTypes.join(", "),
+      platforms: JSON.stringify(
+        socials.map((x) => ({
+          ...x,
+          handle: x.handle.trim(),
+          followers: Math.round(x.followers),
+          avgViews:
+            x.avgViews === undefined ? undefined : Math.round(x.avgViews),
+        })),
+      ),
+      rates: JSON.stringify(
+        rates
+          .filter((r) => !legacy.has(r.type) || active.includes(r.type))
+          .map((r) => ({ ...r, price: Math.round(r.price) })),
+      ),
+    });
+    toast.success("Your profile is updated.");
+  });
   return (
     <>
       <div className="page-heading">
@@ -1278,24 +1416,14 @@ export function EditProfile() {
         <p>A little more you. A lot more opportunity.</p>
       </div>
       <div className="create-layout">
-        <form
-          className="panel form-stack"
-          onSubmit={form.handleSubmit((v) => {
-            s.updateProfile(
-              Object.fromEntries(
-                Object.entries(v).map(([k, v]) => [k, String(v)]),
-              ),
-            );
-            toast.success("Your demo profile is updated.");
-          })}
-        >
+        <form className="panel form-stack" onSubmit={save}>
           <h2>The basics</h2>
           {[
             ["name", "Full name"],
             ["bio", "About you"],
             ["website", "Portfolio website"],
-            ["equipment", "Equipment"],
-            ["restrictions", "Restricted categories"],
+            ["equipment", "Equipment (comma separated)"],
+            ["restrictions", "Categories you won’t promote (comma separated)"],
           ].map(([name, label]) => (
             <label className="field" key={name}>
               <span>{label}</span>
@@ -1314,32 +1442,165 @@ export function EditProfile() {
               )}
             </label>
           ))}
-          <div className="form-grid">
-            {[
-              ["city", "City", cities],
-              ["niche", "Niche", niches],
-              ["language", "Content language", languages],
-            ].map(([name, label, options]) => (
-              <label className="field" key={name as string}>
-                <span>{label as string}</span>
-                <SearchSelect
-                  label={label as string}
-                  value={String(form.watch(name as keyof ProfileValues) ?? "")}
-                  onChange={(v) =>
-                    form.setValue(name as keyof ProfileValues, v, {
-                      shouldDirty: true,
-                      shouldValidate: true,
-                    })
-                  }
-                  options={options as string[]}
-                />
-              </label>
-            ))}
-          </div>
+          <label className="field">
+            <span>City</span>
+            <SearchSelect
+              label="City"
+              value={v.city}
+              onChange={(x) =>
+                form.setValue("city", x, {
+                  shouldDirty: true,
+                  shouldValidate: true,
+                })
+              }
+              options={cities}
+            />
+          </label>
+          <h2>What brands match you on</h2>
+          <p className="builder-help">
+            Brands pick a niche, language, platforms, follower minimum and
+            collab type when they post a campaign. These decide which campaigns
+            show “You qualify”.
+          </p>
+          <h3>Your niches (up to 3)</h3>
+          <Toggles
+            label="Your niches"
+            options={niches}
+            value={myNiches}
+            onChange={setNiches}
+            max={3}
+          />
+          <h3>Languages you create in</h3>
+          <Toggles
+            label="Languages you create in"
+            options={languages}
+            value={myLanguages}
+            onChange={setLanguages}
+          />
+          <h3>Collab types you accept</h3>
+          <Toggles
+            label="Collab types you accept"
+            options={COLLAB_TYPES}
+            value={collabTypes}
+            onChange={setCollabTypes}
+          />
+          <h2>Your platforms</h2>
+          <p className="builder-help">
+            Self-reported. Brands see these numbers until account connection is
+            available, so keep them current.
+          </p>
+          {platforms.map((p) => {
+            const x = on(p);
+            return (
+              <div className="profile-editor" key={p}>
+                <label className="check-field">
+                  <input
+                    type="checkbox"
+                    checked={!!x}
+                    onChange={(e) =>
+                      setSocials((list) =>
+                        e.target.checked
+                          ? [...list, { name: p, handle: "", followers: 0 }]
+                          : list.filter((y) => y.name !== p),
+                      )
+                    }
+                  />
+                  <PlatformIcon platform={p} size={16} /> I create on {p}
+                </label>
+                {x && (
+                  <div className="form-grid">
+                    <label className="field">
+                      <span>{p} handle</span>
+                      <input
+                        value={x.handle}
+                        placeholder={p === "LinkedIn" ? "in/yourname" : "@you"}
+                        onChange={(e) =>
+                          setSocial(p, { handle: e.target.value })
+                        }
+                      />
+                    </label>
+                    <label className="field">
+                      <span>
+                        {p} {p === "YouTube" ? "subscribers" : "followers"}
+                      </span>
+                      <input
+                        type="number"
+                        min={0}
+                        value={x.followers || ""}
+                        onChange={(e) =>
+                          setSocial(p, { followers: Number(e.target.value) })
+                        }
+                      />
+                    </label>
+                    <label className="field">
+                      <span>{p} engagement rate (%)</span>
+                      <input
+                        type="number"
+                        min={0}
+                        max={100}
+                        step={0.1}
+                        value={x.engagement ?? ""}
+                        onChange={(e) =>
+                          setSocial(p, {
+                            engagement:
+                              e.target.value === ""
+                                ? undefined
+                                : Number(e.target.value),
+                          })
+                        }
+                      />
+                    </label>
+                    <label className="field">
+                      <span>
+                        {p}{" "}
+                        {p === "LinkedIn"
+                          ? "avg. impressions"
+                          : "avg. views per post"}
+                      </span>
+                      <input
+                        type="number"
+                        min={0}
+                        value={x.avgViews ?? ""}
+                        onChange={(e) =>
+                          setSocial(p, {
+                            avgViews:
+                              e.target.value === ""
+                                ? undefined
+                                : Number(e.target.value),
+                          })
+                        }
+                      />
+                    </label>
+                  </div>
+                )}
+              </div>
+            );
+          })}
           <h2>Your rate card & work</h2>
-          <div className="form-grid">
+          <p className="builder-help">
+            Price the formats brands ask for. When a campaign’s deliverables are
+            all on your rate card, your quote is pre-filled from it. Leave a
+            format blank if you don’t offer it.
+          </p>
+          {socials.map((x) => (
+            <div className="form-grid" key={x.name}>
+              {rateTypesFor([x.name]).map((type) => (
+                <label className="field" key={type}>
+                  <span>{type} (₹)</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={500}
+                    value={rateFor(type) ?? ""}
+                    onChange={(e) => setRate(type, Number(e.target.value))}
+                  />
+                </label>
+              ))}
+            </div>
+          ))}
+          <div className="form-grid three">
             <label className="field">
-              <span>Starting reel rate (₹)</span>
+              <span>Starting rate (₹)</span>
               <input
                 type="number"
                 {...form.register("rate", { valueAsNumber: true })}
@@ -1362,7 +1623,26 @@ export function EditProfile() {
                 </small>
               )}
             </label>
+            <label className="field">
+              <span>Revisions included</span>
+              <input
+                type="number"
+                {...form.register("revisions", { valueAsNumber: true })}
+              />
+              {form.formState.errors.revisions && (
+                <small className="error">
+                  {form.formState.errors.revisions.message}
+                </small>
+              )}
+            </label>
           </div>
+          <h3>Where you shoot</h3>
+          <Toggles
+            label="Where you shoot"
+            options={SHOOT_TYPES}
+            value={shootTypes}
+            onChange={setShootTypes}
+          />
           <PortfolioEditor />
           <PastCollabEditor />
           <button className="button">
@@ -1381,11 +1661,28 @@ export function EditProfile() {
           />
           <h2>{v.name}</h2>
           <span>
-            {v.niche} / {v.city}
+            {myNiches.join(", ") || "No niche yet"} / {v.city}
           </span>
           <p>{v.bio}</p>
           <strong>{formatINR(v.rate || 0)} starting rate</strong>
-          <p>{v.turnaround} days turnaround</p>
+          <p>
+            {v.turnaround} days turnaround · {v.revisions} revisions
+          </p>
+          <h3>
+            What brands check · {done}/{gaps.length}
+          </h3>
+          <div className="eligibility">
+            {gaps.map((g) => (
+              <div key={g.label}>
+                {g.done ? (
+                  <Check size={17} className="success-text" />
+                ) : (
+                  <X size={17} className="coral-text" />
+                )}
+                <span>{g.label}</span>
+              </div>
+            ))}
+          </div>
           <Link className="text-button" href={`/creator/${c.username}`}>
             See your media kit
             <ArrowUpRight size={16} />
